@@ -1,4 +1,5 @@
 #!/usr/bin/env -S nvim -l
+-- Modified by the Neovim Helix fork; see contrib/helix/DISTRIBUTION.md.
 --- Generates Nvim :help docs from Lua/C docstrings.
 ---
 --- Usage:
@@ -170,6 +171,7 @@ local config = {
       'buffer.c',
       'command.c',
       'extmark.c',
+      'helix.c',
       'options.c',
       'tabpage.c',
       'ui.c',
@@ -213,6 +215,7 @@ local config = {
       'filetype.lua',
       'fs.lua',
       'glob.lua',
+      'helix.lua',
       'hl.lua',
       'iter.lua',
       'json.lua',
@@ -257,6 +260,7 @@ local config = {
       'runtime/lua/vim/filetype.lua',
       'runtime/lua/vim/fs.lua',
       'runtime/lua/vim/glob.lua',
+      'runtime/lua/vim/helix.lua',
       'runtime/lua/vim/hl.lua',
       'runtime/lua/vim/inspect.lua',
       'runtime/lua/vim/iter.lua',
@@ -1034,12 +1038,8 @@ local function render_fun(fun, classes, cfg)
 
   if internal or fun.since then
     local since = assert(tonumber(fun.since or (internal and 0)), 'invalid @since on ' .. fun.name)
-    local nvim_api = false and nvim_api_info()
-    _ = nvim_api -- Disable prerelease "WARNING" doc, in preparation for for upcoming release.
-
-    if
-      internal or since == 0 --[[or (nvim_api.prerelease and since == nvim_api.level)]]
-    then
+    local nvim_api = nvim_api_info()
+    if internal or since == 0 or (nvim_api.prerelease and since == nvim_api.level) then
       -- Experimental = (since==0 or current prerelease)
       local s = 'WARNING: This feature is experimental/unstable.'
       table.insert(ret, md_to_vimdoc(s, INDENTATION, INDENTATION, TEXT_WIDTH))

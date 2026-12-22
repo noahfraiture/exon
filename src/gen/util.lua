@@ -1,3 +1,4 @@
+-- Modified by the Neovim Helix fork; see contrib/helix/DISTRIBUTION.md.
 -- TODO(justinmk): move most of this to `vim.text`.
 
 local fmt = string.format
@@ -20,6 +21,7 @@ end
 -- Map of api_level:version, by inspection of:
 --    :lua= vim.mpack.decode(vim.fn.readfile('test/functional/fixtures/api_level_9.mpack','B')).version
 M.version_level = {
+  [16] = 'Exon 0.13.0-helix-preview',
   [15] = '0.13.0',
   [14] = '0.12.0',
   [13] = '0.11.0',

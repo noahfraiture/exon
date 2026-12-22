@@ -1,3 +1,4 @@
+// Modified by the Neovim Helix fork; see contrib/helix/DISTRIBUTION.md.
 #pragma once
 
 #include <stdbool.h>
@@ -27,6 +28,9 @@ typedef struct {
   int64_t count;          ///< v:count
   int64_t count1;         ///< v:count1
   int64_t prevcount;      ///< v:prevcount
+  uint32_t selection_start;  ///< Optional half-open selection, tracked in the Context namespace.
+  uint32_t selection_end;
+  bool selection_backward;
   handle_T buf;      ///< Current buffer handle.
   String regs;       ///< Registers (shada msgpack string).
   String jumps;      ///< Jumplist (shada msgpack string).

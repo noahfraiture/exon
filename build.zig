@@ -11,9 +11,9 @@ const version = struct {
     const major = 0;
     const minor = 13;
     const patch = 0;
-    const prerelease = "-dev";
+    const prerelease = "-helix-preview";
 
-    const api_level = 15;
+    const api_level = 16;
     const api_level_compat = 0;
     const api_prerelease = true;
 };
