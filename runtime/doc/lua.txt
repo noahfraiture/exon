@@ -3153,6 +3153,16 @@ vim.helix.Opts                                                *vim.helix.Opts*
       • {surrounds}?  (`table<string, [string, string]>`) Custom {open, close}
                       pairs.
 
+vim.helix.Parser                                            *vim.helix.Parser*
+
+    Fields: ~
+      • {buffer}?         (`integer`)
+      • {count}           (`string`)
+      • {goals}?          (`table<integer, integer>`)
+      • {pending}         (`string`)
+      • {register_name}?  (`string`)
+      • {selections}?     (`table[]`)
+
 
 nil.M.statusline()                                        *nil.M.statusline()*
 

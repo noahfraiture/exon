@@ -1,5 +1,29 @@
 # Verification record
 
+## Neovim v0.13.0 (2026-12-22)
+
+On macOS ARM64, a local Clang build using the v0.13.0 generators and
+system dependencies passed the following checks.
+
+* All 138 Helix tests passed in Debug and with AddressSanitizer and
+  UndefinedBehaviorSanitizer. Leak detection was disabled on macOS.
+* Editor tests passed 881 with 5 skips, including the Helix tests.
+  Mouse passed 198, snippets 36, LSP completion 56 and core main 9.
+* The 13 API version checks passed, including compatibility with the
+  frozen API 15 fixture. The three Helix methods use experimental level 16.
+* All five pinned plugins passed the UI checks. The example configuration
+  passed the RPC smoke test under all three command names.
+* Generated help passed `lintdoc`. The Nix flake evaluated for all three
+  systems with `--no-build`. Package builds remain a CI check.
+
+The local environment blocked listening sockets and process enumeration.
+The test harness copy omitted the per-test `--listen` used for log names.
+Exon and stock v0.13.0 reported the same failures in this environment.
+The API suite passed 1,469, skipped 7 and failed 17. The startup suite
+passed 83 and failed 3. The checked-in harness retains the upstream flags.
+
+## Previous checks
+
 Editor-integration baseline (2026-10-18) makes shared diagnostics, LSP actions,
 buffer/file navigation, formatting and jump history default h mappings. Ten
 additional tests enable only `set helix`: discoverable defaults, normal-mode
@@ -61,7 +85,7 @@ Helix suite now has 109 tests. Local Linux Debug verification passes the full
 editor suite (848 passed, 5 skipped) and upstream mouse suite (204 passed).
 The native workflow runs both suites on Linux and macOS.
 
-Current migration base: Neovim 0.13 development,
+October 2026 migration base: Neovim 0.13 development,
 `0851e7dabed9fc9c019e22088029f36e9f3ec3e3`.
 
 The 0.13 suite adds native indented o/O and I/A at multiple cursors, deduplicated

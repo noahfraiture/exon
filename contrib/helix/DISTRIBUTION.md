@@ -8,8 +8,8 @@ It is not an official Neovim or Helix release.
 
 The changes add an optional native selection-first mode, selection/edit APIs,
 selection undo metadata, bundled Lua commands and configuration, integration
-hooks and tests. The upstream base is Neovim 0.13 development (pinned in MAINTENANCE.md). `HELIX.md` describes the
-feature boundaries; this remains a preview, not a production-readiness claim.
+hooks and tests. This preview uses the Neovim v0.13.0 release pinned in
+`MAINTENANCE.md`. See `HELIX.md` for the supported commands and limitations.
 
 ## Licenses and redistribution
 

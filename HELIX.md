@@ -1,6 +1,6 @@
 # Exon native Helix mode
 
-Exon adds an opt-in selection-first editing mode to Neovim 0.13 development.
+Exon adds an opt-in selection-first editing mode to Neovim v0.13.0.
 Enable it in `init.lua`:
 
 ```lua
@@ -343,8 +343,9 @@ vim.api.nvim_helix_apply_edits({
 Edit coordinates refer to the document before any edits. Core validates the
 request before mutation and applies edits from last to first in one undo group.
 `join=true` joins an active insert transaction. Callers can then set resulting
-selections explicitly. The APIs are fork extensions at experimental API level
-15 (upstream's current prerelease level); upstream APIs retain their contracts.
+selections explicitly. Exon exposes the three Helix methods at experimental
+API level 16. Neovim v0.13.0's stable API level 15 stays unchanged. Check for
+the method names or `exists('+helix')` to detect the fork.
 
 Bundled helpers: `vim.helix.setup()`, `surround()`, `replace_surround()`,
 `delete_surround()`, `indent()`, `join()`, `textobject()`, `select()`, `search()`, `format()`,

@@ -1,8 +1,6 @@
 # Maintaining the native mode
 
-Upstream base: Neovim 0.13 development,
-`0851e7dabed9fc9c019e22088029f36e9f3ec3e3`.
-This is a pinned development snapshot, not an upstream 0.13 stable release.
+Exon builds on Neovim v0.13.0 (`16d7f0183c8213197910de9c444f7e918d30cf30`).
 Exon development uses the default `master` branch. The old `helix` branch is
 retained as a compatibility snapshot for existing inputs; keep its history.
 The GitHub repository remains a fork of `neovim/neovim`. Use the `upstream`
@@ -63,29 +61,25 @@ git fetch upstream
    current native adapter and its follow-ups as described below.
 3. Review every conflict in the integration points above. Re-run code generation;
    never resolve generated API/options metadata by hand.
-4. Keep upstream's API level/prerelease policy. Helix methods use the current
-   experimental level, above the latest frozen fixture. Do not mark an upstream
-   development level stable just to give fork methods a higher number. Detect
-   fork capabilities by API names or `exists('+helix')`.
+4. Preserve every frozen upstream API fixture. Use the first experimental
+   level above the last frozen one for Helix methods. On v0.13.0 that is
+   level 16. Keep CMake, Zig, the API annotations and the help generator
+   in sync. Detect fork capabilities by API names or `exists('+helix')`.
 5. Run native Helix tests, the editor/API suites, snippet/completion tests, UI
    coverage and a sanitizer build. Test the example configuration as shipped.
 6. Test the exact plugin/parser revisions used in the distribution. Upgrade those
    independently from core so a failure has an identifiable source.
 7. Record the new upstream base here and release the matching executable/runtime.
 
-The 0.13 migration records the exact upstream tree in merge commit
-`27c2c3d0f44375c95edcc039df4b809fa1cac870`, followed by a separate native adapter
-commit. This preserves the published history without replaying the retired
-0.12 implementation. To rebase the current patch series explicitly:
+To replay the current patch series on the next release, fetch the two
+upstream revisions and use v0.13.0 as the lower bound. After each upgrade,
+update that bound here. Verify the resulting series before publishing it.
 
 ```sh
 git switch -c upgrade-helix master
-git rebase --onto <new-upstream> 27c2c3d0f44375c95edcc039df4b809fa1cac870
+git rebase --onto <new-upstream> v0.13.0
+git range-diff v0.13.0..master <new-upstream>..HEAD
 ```
-
-Do not use an unqualified rebase that would also replay the legacy 0.12 commits.
-A normal upstream merge remains supported; review the resulting fork delta.
-After any history rewrite, verify in an isolated branch before publishing.
 
 ## Acceptance gates
 
@@ -116,11 +110,11 @@ Helix functional/installed smoke checks. `Native Helix Nix` checks Linux x86-64
 and macOS ARM64. The other exported systems are evaluated, not native-built in
 that workflow. Keep the `lua` and parser attributes so NixOS/Home Manager can
 wrap the package normally. Parser sources come directly from the pinned
-upstream `cmake.deps/deps.txt`, through `treesitter-parsers.nix`. After changing the upstream base or Nixpkgs lock,
-recheck the recipe's patches, dependencies and parser versions and run
-`nix flake check`. The locked wrapper expects `nvim.desktop`; the package
-renames upstream 0.13's desktop file on Linux. Remove that compatibility rename
-when upgrading to a recipe that handles the new name. See [NIX.md](NIX.md) for the input/package interface.
+upstream `cmake.deps/deps.txt` through `treesitter-parsers.nix`. After changing
+the upstream base or Nixpkgs lock, recheck the recipe's patches, dependencies
+and parser versions and run `nix flake check`. The pinned Nixpkgs wrapper
+uses `org.neovim.nvim.desktop` directly. See [NIX.md](NIX.md) for the package
+interface.
 
 ## Licensing
 

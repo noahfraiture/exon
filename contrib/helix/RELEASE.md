@@ -1,4 +1,4 @@
-Exon adds opt-in native selection-first editing to Neovim 0.13 development.
+Exon adds opt-in native selection-first editing to Neovim v0.13.0.
 Enable the defaults with:
 
 ```lua
@@ -12,8 +12,8 @@ indent selected lines once, and J joins them using native whitespace rules.
 Surround selection/add/replace/delete, including mim, ma/ and mr"', remain built in.
 
 Ordinary Vim editing is the default until the mode is enabled. Keybindings and
-surround pairs are optional configuration. The upstream development revision is
-pinned in MAINTENANCE.md; this is not an official Neovim 0.13 stable release.
+surround pairs are optional configuration. The upstream release is pinned in
+MAINTENANCE.md. The Helix extensions remain experimental.
 
 Download and extract the matching platform archive. Keep bin and share together:
 

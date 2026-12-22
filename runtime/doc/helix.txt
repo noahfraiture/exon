@@ -1,6 +1,7 @@
 *helix.txt*     Native selection-first editing
 
-NATIVE HELIX MODE                                    *helix-mode*
+==============================================================================
+Native Helix mode                                                 *helix-mode*
 
 Enable the native mode in Lua: >lua
     vim.o.helix = true
@@ -32,7 +33,7 @@ Command argument keys are literal, so a mapping of "w" does not affect miw.
 Helix normal mode selects text while moving. It reports "h" through mode()
 and nvim_get_mode(). Selection extension (v) reports "hv" through mode(1).
 Insert mode is real
-Neovim Insert mode and reports "i". Use the "h" mapping namespace: >lua
+Nvim Insert mode and reports "i". Use the "h" mapping namespace: >lua
     vim.keymap.set('h', '<Space>w', '<Cmd>write<CR>')
     vim.keymap.set('h', 'Q', function() vim.helix.textobject('m') end)
 <
@@ -42,10 +43,10 @@ Shared editor defaults require no example configuration:
   gd / gD       definition/declaration
   gy / gr / gi  type definition/references/implementation
   Space k/r/a   documentation/rename/code action at the primary cursor
-  =             format selections through Neovim's LSP API
+  =             format selections through Nvim's LSP API
   gn / gp / ga  next/previous/alternate buffer
   gf            open file under cursor
-  Ctrl-o/Ctrl-i previous/next position in Neovim's native jumplist
+  Ctrl-o/Ctrl-i previous/next position in Nvim's native jumplist
 Language actions still require a configured server. Diagnostic feedback follows
 vim.diagnostic.config(). External cursor jumps replace the selection collection
 with a primary cursor. View commands preserve the collection. User h mappings
@@ -57,13 +58,13 @@ which-key support is explicit and bundled with Exon: >lua
 The adapter recognizes h/hv and extends normal-mode triggers with h. Ordinary
 which-key options still configure its groups and appearance. Telescope/Flash
 actions can use h mappings without internal adapters for the tested workflows;
-their special buffers continue to use ordinary Neovim modes.
+their special buffers continue to use ordinary Nvim modes.
 
 mim selects inside the closest enclosing surround. mi( selects inside
 parentheses. ma/ includes the surrounding slash delimiters. miw selects a word.
-mr reads the old and new pair keys: mr"' changes "hello" into 'hello'; mr([
-changes parentheses to square brackets. md" removes surrounding double quotes.
-Use m for the old pair to select the closest surround: mrm' or mdm. A prefix
+Type `mr"'` to change `"hello"` into `'hello'`. Use `mr([` to replace
+parentheses with square brackets and `md"` to remove double quotes.
+Use `m` for the closest enclosing pair, as in `mrm'` or `mdm`. A prefix
 count selects the nth enclosing pair, e.g. 2mr([. Custom pair keys work too.
 Replacement/deletion retain the selected content, direction and primary index,
 and return to Helix normal mode. All cursors change in one undo step, including
@@ -80,7 +81,7 @@ repeat each pasted fragment; extra selections reuse the last fragment. R
 replaces selections directly. The default register follows 'clipboard'; an
 explicit register overrides it. Cursor motions do not poll clipboard providers.
 
-View commands use Neovim's existing viewport rules, including 'scrolloff',
+View commands use Nvim's existing viewport rules, including 'scrolloff',
 folding and wrapped lines. zz/zc center the cursor line; zt/zb align it at the
 top/bottom. zj/zk (or z then a down/up arrow) scroll down/up; a count before z
 sets the number of lines. CTRL-F/CTRL-B and PageDown/PageUp page down/up;

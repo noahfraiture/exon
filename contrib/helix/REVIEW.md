@@ -1,7 +1,6 @@
 # Architecture and feature review
 
-Current upstream base: Neovim 0.13 development,
-`0851e7dabed9fc9c019e22088029f36e9f3ec3e3` (2026-10-18).
+Exon builds on Neovim v0.13.0 (`16d7f0183c8213197910de9c444f7e918d30cf30`).
 
 ## Product boundary
 
@@ -93,10 +92,9 @@ preserve these workflows, not just pass a test for the newly changed command.
   snapshots add range orientation/primary identity; the undo-file format is
   unchanged. Insert cursor movements keep native Neovim undo boundaries.
 
-The Context/mcursor ownership helpers are internal, not a new public cursor
-framework. The public selection/edit APIs remain additive and experimental at upstream's
-prerelease API level 15. Detect their names (or the helix option), not a separate
-fork API-level bump; upstream level 15 is not frozen yet.
+The Context/mcursor ownership helpers are internal. Neovim v0.13.0 froze
+API level 15. Exon adds three experimental methods at level 16. Check for
+the method names or the `helix` option before calling them.
 
 ## Acceptance examples
 

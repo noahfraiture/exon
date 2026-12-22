@@ -5,7 +5,7 @@ Core owns the mode, selections, editing and undo integration; bundled Lua
 implements commands and configuration. `mim`, `ma/`, word/line selection and
 multicursor editing are included.
 
-The default branch is `master`. This preview is based on Neovim 0.13 development
+The default branch is `master`. This preview builds on [Neovim v0.13.0](https://github.com/neovim/neovim/releases/tag/v0.13.0)
 and uses its native multicursor insertion and completion engine. The
 [feature review](contrib/helix/REVIEW.md) records the current limits.
 

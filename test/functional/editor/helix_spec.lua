@@ -25,6 +25,23 @@ describe('native Helix mode', function()
     n.clear()
   end)
 
+  it('keeps Helix extensions above the stable Neovim API', function()
+    local info = api.nvim_get_api_info()[2]
+    eq(true, info.version.api_prerelease)
+    local since = {}
+    for _, method in ipairs(info.functions) do
+      if method.name:match('^nvim_helix_') then
+        since[method.name] = method.since
+      end
+    end
+    local level = info.version.api_level
+    eq({
+      nvim_helix_apply_edits = level,
+      nvim_helix_get_state = level,
+      nvim_helix_set_selections = level,
+    }, since)
+  end)
+
   it('is opt-in and retains ordinary Vim behavior by default', function()
     eq(false, api.nvim_get_option_value('helix', {}))
     text({ 'one two three' })
